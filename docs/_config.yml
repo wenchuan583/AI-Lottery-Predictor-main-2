@@ -1,0 +1,74 @@
+title: AI Lottery Predictor
+description: 双色球与大乐透本地可视化分析、机器学习预测和统计数据导出工具
+url: "https://wenchuan583.github.io"
+baseurl: "/AI-Lottery-Predictor-main-2"
+
+theme: jekyll-theme-cayman
+remote_theme: pages-themes/cayman@v0.2.0
+
+author:
+  name: wenchuan583
+  github: wenchuan583
+
+lang: zh-CN
+timezone: Asia/Shanghai
+
+social:
+  - name: GitHub
+    url: https://github.com/wenchuan583/AI-Lottery-Predictor-main-2
+
+navigation:
+  - title: 首页
+    url: /
+  - title: 快速开始
+    url: /#quickstart
+  - title: GitHub
+    url: https://github.com/wenchuan583/AI-Lottery-Predictor-main-2
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+  - jekyll-github-metadata
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+
+collections:
+  pages:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default
+      author: "wenchuan583"
+
+keywords:
+  - AI彩票预测
+  - 双色球
+  - 大乐透
+  - 机器学习
+  - PyQt5
+  - 数据可视化
+
+project:
+  version: "4.1.0"
+  license: "MIT"
+  python_version: "3.10+"

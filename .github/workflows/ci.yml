@@ -1,0 +1,45 @@
+name: Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libxkbcommon-x11-0 fonts-noto-cjk
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pandas scipy scikit-learn xgboost matplotlib seaborn PyQt5 reportlab requests pyyaml psutil openpyxl pytest pytest-asyncio websockets aiohttp
+
+      - name: Compile source
+        run: python -m compileall -q src test_core_functionality.py test_real_prediction.py test_gui_regressions.py test_advanced_features_simple.py
+
+      - name: Run regression tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: >
+          pytest -q
+          test_core_functionality.py
+          test_real_prediction.py
+          test_gui_regressions.py
+          test_advanced_features_simple.py
