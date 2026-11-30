@@ -18,10 +18,10 @@ import sys
 import os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
-try:
+if __package__ and __package__.startswith('src.'):
+    from ..core.database_adapter import DatabaseAdapter
+else:
     from core.database_adapter import DatabaseAdapter
-except ImportError:
-    from database_adapter import DatabaseAdapter
 
 YUNWU_API_KEY = "your_api_key_here"
 YUNWU_API_URL = "https://yunwu.ai/v1/chat/completions"

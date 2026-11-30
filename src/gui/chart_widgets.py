@@ -30,15 +30,13 @@ import sys
 import os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
-try:
-    from analysis.lottery_visualization import LotteryVisualization
-    from analysis.prediction_statistics import PredictionStatistics
-    from analysis.lottery_analysis import LotteryAnalysis
-    from core.database_adapter import DatabaseAdapter
-    from ml.model_manager import ModelManager
-except ImportError:
-    # 回退到相对导入方式
-    sys.path.append('..')  # 添加上级目录到路径
+if __package__ and __package__.startswith('src.'):
+    from ..analysis.lottery_visualization import LotteryVisualization
+    from ..analysis.prediction_statistics import PredictionStatistics
+    from ..analysis.lottery_analysis import LotteryAnalysis
+    from ..core.database_adapter import DatabaseAdapter
+    from ..ml.model_manager import ModelManager
+else:
     from analysis.lottery_visualization import LotteryVisualization
     from analysis.prediction_statistics import PredictionStatistics
     from analysis.lottery_analysis import LotteryAnalysis

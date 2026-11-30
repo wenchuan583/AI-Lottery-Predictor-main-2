@@ -20,38 +20,23 @@ from PyQt5.QtCore import Qt, QTimer, pyqtSignal, QThread, QSettings
 from PyQt5.QtGui import QFont, QPalette, QColor, QPixmap, QIcon, QKeySequence
 
 # 导入原有模块
-import sys
 import os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
-try:
+if __package__ and __package__.startswith('src.'):
+    from ..core.database_adapter import DatabaseAdapter
+    from .chart_widgets import ChartsMainWidget
+    from ..analysis.prediction_statistics import PredictionStatistics
+    from ..analysis.lottery_analysis import LotteryAnalysis
+    from ..utils.data_export import DataExporter
+    from ..analysis.lottery_visualization import LotteryVisualization
+    from ..ml.model_manager import ModelManager
+    from ..ml.recommendation_engine import RecommendationEngine
+    from ..realtime.data_fetcher import DataFetcher
+    from ..core.database_manager import DatabaseManager
+else:
     from core.database_adapter import DatabaseAdapter
-except ImportError:
-    from database_adapter import DatabaseAdapter
-
-# 导入新功能模块
-try:
     from gui.chart_widgets import ChartsMainWidget
-    from analysis.prediction_statistics import PredictionStatistics
-    from analysis.lottery_analysis import LotteryAnalysis
-    from utils.data_export import DataExporter
-    from analysis.lottery_visualization import LotteryVisualization
-    from ml.model_manager import ModelManager
-    from ml.recommendation_engine import RecommendationEngine
-    from realtime.data_fetcher import DataFetcher
-    from core.database_manager import DatabaseManager
-except ImportError:
-    # 回退到其他导入方式
-    import importlib.util
-    import os
-
-    # 添加上级目录到路径
-    parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    if parent_dir not in sys.path:
-        sys.path.append(parent_dir)
-
-    # 直接导入
-    from chart_widgets import ChartsMainWidget
     from analysis.prediction_statistics import PredictionStatistics
     from analysis.lottery_analysis import LotteryAnalysis
     from utils.data_export import DataExporter
@@ -62,10 +47,10 @@ except ImportError:
     from core.database_manager import DatabaseManager
 
 # 导入原有的控件类
-try:
+if __package__ and __package__.startswith('src.'):
+    from .llm_predictor_gui import SearchableComboBox, StyledButton, SecondaryButton
+else:
     from gui.llm_predictor_gui import SearchableComboBox, StyledButton, SecondaryButton
-except ImportError:
-    from llm_predictor_gui import SearchableComboBox, StyledButton, SecondaryButton
 
 logger = logging.getLogger(__name__)
 
