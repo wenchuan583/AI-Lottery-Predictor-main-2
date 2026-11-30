@@ -3,9 +3,14 @@ AI彩票预测系统 - PyQt5图表组件
 提供可嵌入PyQt5界面的matplotlib图表组件
 """
 
+import os
 import sys
 import matplotlib
-matplotlib.use('Qt5Agg')
+
+if os.environ.get('QT_QPA_PLATFORM') == 'offscreen':
+    matplotlib.use('Agg')
+else:
+    matplotlib.use('Qt5Agg')
 
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
